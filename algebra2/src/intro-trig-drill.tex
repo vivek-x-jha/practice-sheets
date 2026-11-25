@@ -1,0 +1,76 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb,enumitem,tikz}
+\usepackage[margin=0.85in]{geometry}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}\Large\bfseries Introductory Trigonometry: 30-Minute Drill\end{center}
+\section*{Instructions}
+Spend 5 minutes reviewing this page and 25 minutes on the 12 questions. Show your setup and give exact answers. Use a calculator only for the last angle; use degree mode and round to the nearest degree.
+
+\section*{One angle, three ratios}
+\begin{minipage}{0.31\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\draw (0,0)--(3,0) node[midway,below]{adjacent}--(3,2) node[midway,right]{opposite}--cycle;
+\path (0,0)--(3,2) node[midway,above,sloped]{hypotenuse};
+\draw (2.8,0)--(2.8,.2)--(3,.2);\draw (.65,0) arc (0:33.69:.65);\node at (.92,.23){$\theta$};
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}{0.64\linewidth}
+The hypotenuse faces the right angle. Of the two legs, the opposite leg faces $\theta$ and the adjacent leg touches it. Changing which acute angle you use swaps the two legs.
+\[
+\sin\theta=\frac{\rm opp}{\rm hyp},\quad
+\cos\theta=\frac{\rm adj}{\rm hyp},\quad
+\tan\theta=\frac{\rm opp}{\rm adj}.
+\]
+\end{minipage}
+
+\medskip A \textbf{Pythagorean triple} is a set of positive integers $a,b,c$ with $a^2+b^2=c^2$. Scaling every side of a right triangle by the same positive factor preserves its angles and side ratios. To recover an acute angle from the leg ratio, use $\theta=\arctan(\mathrm{opp}/\mathrm{adj})$.
+
+\section*{From a triangle to a circle}
+Start on the positive $x$-axis and turn counterclockwise for a positive angle. If the resulting ray passes through $P=(x,y)$ at distance $r>0$ from the origin, then
+\[
+r=\sqrt{x^2+y^2},\qquad \cos\theta=\frac{x}{r},\qquad \sin\theta=\frac{y}{r},\qquad
+\tan\theta=\frac{y}{x}=\frac{\sin\theta}{\cos\theta}\quad(x\ne0).
+\]
+On the \textbf{unit circle}, $r=1$, so $x^2+y^2=1$ and $P=(\cos\theta,\sin\theta)$.
+For a ray not on an axis, the \textbf{reference angle} is the acute angle it makes with the $x$-axis. It gives the magnitudes; the location gives the signs: left means negative $x$, below means negative $y$.
+
+\section*{Five angles to know}
+\begin{center}\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{c|ccccc}
+$\theta$ & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$\\\hline
+$\cos\theta$ & $1$ & $\sqrt3/2$ & $\sqrt2/2$ & $1/2$ & $0$\\
+$\sin\theta$ & $0$ & $1/2$ & $\sqrt2/2$ & $\sqrt3/2$ & $1$
+\end{tabular}\end{center}
+\newpage
+\section*{Practice \hfill Questions 1--6}
+\begin{enumerate}[leftmargin=*,itemsep=0pt]
+\item Sketch a right triangle with legs 5 and 12. Mark the angle $\theta$ opposite the leg of length 5. Find the hypotenuse and all three ratios for $\theta$.
+\vfill
+\item In the same triangle, let $\phi$ be the other acute angle. Which ratio for $\phi$ equals $\sin\theta$? Explain using the sides of the triangle.
+\vfill
+\item A right triangle has legs 9 and 12. A second triangle has every side twice as long. Find both hypotenuses. Compare the tangents of the angles opposite the shorter legs.
+\vfill
+\item The ray for angle $\theta$ passes through $(-8,6)$. Find the distance from the origin to this point and the values of $\cos\theta$, $\sin\theta$, and $\tan\theta$.
+\vfill
+\item A point on the unit circle in Quadrant I has $y=1/2$. Use the circle equation to find $x$. What angle between $0^\circ$ and $90^\circ$ gives this point?
+\vfill
+\item A $45^\circ$ ray meets the unit circle in Quadrant I. Explain why its coordinates are equal, then use $x^2+y^2=1$ to derive their common value.
+\vfill\null
+\end{enumerate}
+\newpage
+\section*{Practice \hfill Questions 7--12}
+\begin{enumerate}[start=7,leftmargin=*,itemsep=0pt]
+\item Find $\tan 30^\circ$ and $\tan 60^\circ$. Explain why the two values are reciprocals.
+\vfill
+\item Sketch the ray for $150^\circ$. Label its reference angle and the coordinates where it meets the unit circle.
+\vfill
+\item Find $\sin 240^\circ$ and $\tan 315^\circ$. For each, state the reference angle and explain the sign.
+\vfill
+\item A student claims $\tan 90^\circ=0$ because $\cos 90^\circ=0$. Is the claim correct? Justify your answer.
+\vfill
+\item A unit-circle point below the $x$-axis has $x=-1/2$. Find its $y$-coordinate and the corresponding angle between $0^\circ$ and $360^\circ$.
+\vfill
+\item A ladder rests against a vertical wall. Its foot is 5 feet from the wall, and its top is 12 feet above level ground. Sketch the triangle, mark the angle the ladder makes with the ground, and find that angle to the nearest degree.
+\vfill\null
+\end{enumerate}
+\end{document}
