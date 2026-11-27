@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,tikz}
+\usepackage[margin=0.85in]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\mat}[1]{\begin{bmatrix}#1\end{bmatrix}}
+\newcommand{\augm}[2]{\left[\begin{array}{#1|r}#2\end{array}\right]}
+\begin{document}
+\begin{center}{\Large\bfseries Precalculus Matrices}\\[3pt]Study packet\end{center}
+\section*{1. From a system to a matrix}
+A matrix is a rectangular array of numbers. In a system of $m$ linear equations in $n$ unknowns, fix an order for the unknowns. Row $i$ records equation $i$; column $j$ records the coefficients of $x_j$. Write zero when a variable is missing.
+\[
+\left\{\begin{aligned}
+ a_{11}x_1+\cdots+a_{1n}x_n&=b_1\\[-2pt]
+ &\ \vdots\\[-2pt]
+ a_{m1}x_1+\cdots+a_{mn}x_n&=b_m
+\end{aligned}\right.
+\quad\Longleftrightarrow\quad
+\underbrace{\mat{a_{11}&\cdots&a_{1n}\\\vdots&\ddots&\vdots\\a_{m1}&\cdots&a_{mn}}}_{A:\ m\times n}
+\underbrace{\mat{x_1\\\vdots\\x_n}}_{\mathbf x:\ n\times1}
+=\underbrace{\mat{b_1\\\vdots\\b_m}}_{\mathbf b:\ m\times1}.
+\]
+\textbf{Dimensions are rows first.} The coefficient matrix $A$ has size $m\times n$. Appending the constants gives the augmented matrix $[A\mid\mathbf b]$ of size $m\times(n+1)$. The constants are not another unknown.
+
+\subsection*{One $2\times3$ matrix, two vector views}
+\[
+\begin{aligned}x+2y-z&=4\\3x+z&=5\end{aligned}
+\qquad A=\mat{1&2&-1\\3&0&1},\qquad [A\mid\mathbf b]=\augm{rrr}{1&2&-1&4\\3&0&1&5}.
+\]
+A matrix can be read as an ordered list of vectors. As \emph{rows}, $A$ is the pair $(1,2,-1),(3,0,1)$: dot each row with $(x,y,z)$ to recover its equation. As \emph{columns}, it is a list of three vectors in $\mathbb R^2$. The same system now asks which weights give $\mathbf b$:
+\[
+ x\mat{1\\3}+y\mat{2\\0}+z\mat{-1\\1}=\mat{4\\5}.
+\]
+\subsection*{Addition, subtraction, and scalar multiplication}
+Addition and subtraction require identical dimensions: combine entries in matching positions. A scalar multiplies every entry and does not change the dimensions. For $B=\mat{0&-1&2\\1&4&-2}$ and $A$ above,
+\[
+ A+B=\mat{1&1&1\\4&4&-1},\quad A-B=\mat{1&3&-3\\2&-4&3},\quad -2A=\mat{-2&-4&2\\-6&0&-2}.
+\]
+For example, the $(1,2)$ entries are $2+(-1)=1$, $2-(-1)=3$, and $-2(2)=-4$. A $3\times2$ matrix cannot be added to $A$, even though both contain six entries.
+
+\newpage
+\section*{2. Determinants: signed area and volume}
+Only a square matrix has a determinant. For two columns in the plane,
+\[
+ A=\mat{a&b\\c&d},\qquad \det A=\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc.
+\]
+The map $\mathbf x\mapsto A\mathbf x$ sends the two unit coordinate vectors to the columns of $A$. It sends the unit square to the parallelogram spanned by those columns.
+
+\begin{center}
+\begin{tikzpicture}[scale=.77,>=stealth]
+\draw[->,gray] (-.5,0)--(2,0); \draw[->,gray] (0,-.4)--(0,2);
+\filldraw[fill=gray!12] (0,0) rectangle (1,1);
+\draw[->,thick] (0,0)--(1,0) node[below] {$e_1$}; \draw[->,thick] (0,0)--(0,1) node[left] {$e_2$};
+\draw[->] (2,1)--(3.8,1) node[midway,above] {$A$};
+\begin{scope}[xshift=5.5cm]
+\draw[->,gray] (-.5,0)--(3.5,0); \draw[->,gray] (0,-.4)--(0,2.9);
+\filldraw[fill=gray!12] (0,0)--(1,2)--(3,2)--(2,0)--cycle;
+\draw[->,thick] (0,0)--(1,2) node[above] {$(1,2)$}; \draw[->,thick] (0,0)--(2,0) node[below] {$(2,0)$};
+\end{scope}\end{tikzpicture}
+\end{center}
+Here $A=\mat{1&2\\2&0}$ has $\det A=-4$. The image has area $|-4|=4$ (base $2$, height $2$). From the first column to the second the turn is clockwise: orientation has reversed. In general $|\det A|$ scales area, and the sign says whether orientation is preserved $(+)$ or reversed $(-)$. Zero means the square collapses to a segment or point.
+
+In three dimensions the unit cube maps to a parallelepiped. Its volume is $|\det A|$; a negative sign reverses orientation. A zero determinant means the columns lie in a common plane through the origin (possibly a line or a point), so the volume is zero.
+
+\subsection*{A $3\times3$ shortcut: choose the row or column with zeros}
+Delete row $i$ and column $j$ to get a $2\times2$ determinant, the \emph{minor} $M_{ij}$. The \emph{cofactor} $C_{ij}=(-1)^{i+j}M_{ij}$ uses the checkerboard below. Multiply each entry in \emph{one} row or column by its own cofactor, then add.
+\[
+ A=\mat{1&2&0\\0&1&1\\2&0&0},\qquad \text{signs: }\mat{+&-&+\\-&+&-\\+&-&+}.
+\]
+Row 3 needs only one minor. Column 3 works too, but its surviving sign is negative:
+\[
+\begin{aligned}
+\text{Row 3: } &\det A=2(+)\begin{vmatrix}2&0\\1&1\end{vmatrix}=2(2)=4.\\
+\text{Column 3: } &\det A=1(-)\begin{vmatrix}1&2\\2&0\end{vmatrix}=-(-4)=4.
+\end{aligned}
+\]
+The outside factor is the \emph{original entry}; the checkerboard sign comes from its original position, not from where you began expanding.
+
+\newpage
+\section*{3. Square systems: three ways to solve}
+\subsection*{Inverse: undo the coefficient matrix}
+For $A=\mat{a&b\\c&d}$ with $D=ad-bc\ne0$, swap the diagonal entries, negate the off-diagonal entries, and divide by $D$:
+\[
+ A^{-1}=\frac1D\mat{d&-b\\-c&a},\qquad A\mathbf x=\mathbf b\quad\Longrightarrow\quad \boxed{\mathbf x=A^{-1}\mathbf b}.
+\]
+Multiply on the \emph{left}: $A^{-1}A=I$, the identity matrix. Each output entry is a row of $A^{-1}$ dotted with $\mathbf b$. For $2x+y=5,\ x-y=1$,
+\[
+ D=-3,\qquad \mathbf x=\frac1{-3}\mat{-1&-1\\-1&2}\mat{5\\1}=\frac1{-3}\mat{-6\\-3}=\mat{2\\1}.
+\]
+\subsection*{Cramer's rule: replace one column at a time}
+If $D=\det A\ne0$, then $x_j=\det A_j/D$, where $A_j$ is $A$ with column $j$ replaced by $\mathbf b$. Start with the original $A$ each time. In the same $2\times2$ system,
+\[
+ x=\frac{\left|\begin{smallmatrix}5&1\\1&-1\end{smallmatrix}\right|}{-3}=2,
+ \qquad y=\frac{\left|\begin{smallmatrix}2&5\\1&1\end{smallmatrix}\right|}{-3}=1.
+\]
+For the $3\times3$ matrix on page 2, take $\mathbf b=(5,1,2)^T$. With $D=4$,
+\[
+ D_x=\begin{vmatrix}5&2&0\\1&1&1\\2&0&0\end{vmatrix}=4,\quad
+ D_y=\begin{vmatrix}1&5&0\\0&1&1\\2&2&0\end{vmatrix}=8,\quad
+ D_z=\begin{vmatrix}1&2&5\\0&1&1\\2&0&2\end{vmatrix}=-4.
+\]
+Thus $(x,y,z)=(4,8,-4)/4=(1,2,-1)$. If $D=0$, neither the inverse nor these quotients exists. Use row reduction to tell no solutions from infinitely many.
+
+\subsection*{Row reduction: keep the constants attached}
+Swap rows, multiply a row by a nonzero number, or add a multiple of another row. Apply each operation to the entire augmented row. For the same $3\times3$ system:
+\[
+ \augm{rrr}{1&2&0&5\\0&1&1&1\\2&0&0&2}
+ \xrightarrow{R_3-2R_1}\augm{rrr}{1&2&0&5\\0&1&1&1\\0&-4&0&-8}
+ \xrightarrow{R_3+4R_2}\augm{rrr}{1&2&0&5\\0&1&1&1\\0&0&4&-4}.
+\]
+Here $R_3-2R_1$ means replace $R_3$ by that difference. Divide $R_3$ by 4, then use $R_2\gets R_2-R_3$ and $R_1\gets R_1-2R_2$. The result is $[I\mid(1,2,-1)^T]$. Each row now gives one variable directly.
+
+\newpage
+\section*{4. RREF and the number of solutions}
+In \textbf{reduced row echelon form} (RREF), nonzero rows start with a leading $1$ (a pivot), successive pivots step to the right, each pivot is the only nonzero entry in its column, and zero rows are at the bottom. To get there, scan columns left to right. In the remaining rows, find a nonzero entry, swap it into the next pivot row, scale it to 1, and clear its column above and below. If the remaining column entries are all zero, skip that column.
+
+\subsection*{Read the augmented matrix in this order}
+\begin{enumerate}
+\item \textbf{No solution:} a row $[0\ \cdots\ 0\mid c]$, $c\ne0$, says $0=c$. Stop, even if a variable column has no pivot.
+\item \textbf{Unique solution:} if there is no contradiction and every variable column has a pivot, every variable is fixed. A redundant zero row does not change this.
+\item \textbf{Infinitely many solutions (over the reals):} if there is no contradiction and some variable column lacks a pivot, assign a parameter to each such free variable and solve the pivot equations.
+\end{enumerate}
+\subsection*{Bonus: more unknowns than equations}
+Return to page 1. The coefficient matrix is $2\times3$; reduce the \emph{whole} $2\times4$ augmented matrix, not just its left block:
+\[
+ \augm{rrr}{1&2&-1&4\\3&0&1&5}\xrightarrow{R_2-3R_1}\augm{rrr}{1&2&-1&4\\0&-6&4&-7}
+ \longrightarrow\augm{rrr}{1&0&1/3&5/3\\0&1&-2/3&7/6}.
+\]
+In the last step, divide row 2 by $-6$ and subtract twice the new row 2 from row 1. The pivots fix $x,y$ \emph{once $z$ is chosen}. Let $z=t$. All solutions are
+\[
+ (x,y,z)=\left(\tfrac53-\tfrac13t,\ \tfrac76+\tfrac23t,\ t\right),\qquad t\in\mathbb R.
+\]
+\subsection*{Bonus: more equations than unknowns}
+For $x+y=4$, $x-y=2$, and $2x=k$, the first two equations give $x=3$, $y=1$. In augmented form, reducing the first two rows and clearing $2x$ from the third gives
+\[
+ \augm{rr}{1&1&4\\1&-1&2\\2&0&k}\ \sim\ \augm{rr}{1&0&3\\0&1&1\\0&0&k-6}.
+\]
+If $k=6$, the last equation is redundant and the solution is unique. If $k\ne6$, the last equation contradicts the first two. A tall system need not be inconsistent; a wide system need not be consistent. Count pivots only \emph{after} checking for contradiction.
+
+\newpage
+\section*{5. Bonus: invert a $3\times3$ matrix by cofactors}
+Let $C=(C_{ij})$ be the matrix of signed minors from page 2. Transpose it (turn rows into columns) to obtain the \emph{adjugate}, $\operatorname{adj}(A)=C^T$. When $\det A\ne0$,
+\[
+ \boxed{A^{-1}=\frac{1}{\det A}\,C^T}.
+\]
+\subsection*{From signed minors to the inverse}
+Use the same matrix so we can check the answer against the system on page 3:
+\[
+ A=\mat{1&2&0\\0&1&1\\2&0&0}.
+\]
+For instance, $C_{12}=-\left|\begin{smallmatrix}0&1\\2&0\end{smallmatrix}\right|=2$, whereas $C_{21}=-\left|\begin{smallmatrix}2&0\\0&0\end{smallmatrix}\right|=0$. Their positions matter: the cofactor matrix is not generally symmetric. Computing all nine signed minors gives
+\[
+ C=\mat{0&2&-2\\0&0&4\\2&-1&1},\qquad C^T=\mat{0&0&2\\2&0&-1\\-2&4&1}.
+\]
+\subsection*{Where the first column comes in}
+The first column of $C^T$ contains $C_{11},C_{12},C_{13}$, the cofactors for the \emph{first row} of $A$. The column itself is not the determinant. Dot it with that row:
+\[
+ \boxed{\det A=\operatorname{row}_1(A)\cdot\operatorname{col}_1(C^T)}
+ =\mat{1&2&0}\mat{0\\2\\-2}=4.
+\]
+This is exactly first-row cofactor expansion. Any matching row $i$ of $A$ and column $i$ of $C^T$ also gives $\det A$; row 3 gives $2(2)+0(-1)+0(1)=4$ in one term. An unmatched row and column gives zero (the corresponding expansion has a repeated row). Thus $AC^T=(\det A)I$, explaining why division by $\det A$ gives the inverse.
+\[
+ A^{-1}=\tfrac14\mat{0&0&2\\2&0&-1\\-2&4&1},\qquad
+ A^{-1}\mat{5\\1\\2}=\tfrac14\mat{4\\8\\-4}=\mat{1\\2\\-1}.
+\]
+\textbf{Check:} The result satisfies all three original equations: $1+2(2)=5$, $2+(-1)=1$, and $2(1)=2$.
+\end{document}
