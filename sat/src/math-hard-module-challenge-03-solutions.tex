@@ -1,0 +1,28 @@
+\documentclass[12pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,enumitem}
+\begin{document}
+\begin{center}{\Large SAT Math: Hard-Module Challenge 3}\\[.4em]{\large Answer Key and Quick Solutions}\end{center}
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=1.2em]
+\item \textbf{D: $19/7$.} Pick two convenient lines. At $k=0$, $x+3y=7$; at $k=1$, $3x+2y=6$. Their intersection (also available in Desmos) is $(4/7,15/7)$. Since the common point must be that intersection, $p+q=19/7$.
+\item \textbf{10.} The last value is $6+18=24$, and the fifth is 14. If the second value is $s$, the smallest possible sum for that $s$ is
+\[
+6+s+s+s+14+14+14+14+24=86+3s.
+\]
+The actual sum is $9(13)=117$, so $s\le31/3$. The bound of 10 for an integer is attainable: $6,10,10,11,14,14,14,14,24$.
+\item \textbf{C: $279\pi$.} The radii are 4 and 7, so the small and whole cone heights are in the ratio $4:7$. Their difference of 9 cm represents 3 parts; their heights are 12 and 21 cm. Subtract volumes:
+\[
+\tfrac13\pi\bigl(7^2\cdot21-4^2\cdot12\bigr)=279\pi.
+\]
+\item \textbf{A: $k<1/2$.} Subtract the line's height from the parabola's and complete the square:
+\[
+(x-k)^2+4-(6x-8)=(x-k-3)^2+3-6k.
+\]
+The smallest gap is $3-6k$. It must be positive, so $k<1/2$. At equality the graphs touch.
+\item \textbf{15.} Let $r=x/45$ be the fraction replaced each time. Each removal leaves a fraction $1-r$ of the dye. After both removals, the original dye accounts for $0.6(1-r)^2$ of the tank. The pure dye added last accounts for another $r$. Set the total fraction equal to the target:
+\[
+0.6(1-r)^2+r=0.6\quad\Longrightarrow\quad 0.2r(3r-1)=0.
+\]
+Since $r>0$, $r=1/3$ and $x=45/3=15$ liters.
+\end{enumerate}
+\end{document}
